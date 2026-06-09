@@ -12,13 +12,21 @@ const queryClient = new QueryClient({
   },
 });
 
+const navyHeader = {
+  headerStyle: { backgroundColor: "#1a3a8a" },
+  headerTintColor: "#ffffff",
+  headerTitleStyle: { color: "#ffffff", fontWeight: "600" as const },
+  headerShadowVisible: false,
+};
+
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
-        <Stack>
-          <Stack.Screen name="index" options={{ title: "Map" }} />
-          <Stack.Screen name="location/[id]" options={{ title: "Location Detail" }} />
+        <Stack screenOptions={{ contentStyle: { backgroundColor: "#0d1b3e" } }}>
+          <Stack.Screen name="index" options={{ headerShown: false, title: "Home" }} />
+          <Stack.Screen name="map" options={{ title: "Explore", ...navyHeader }} />
+          <Stack.Screen name="location/[id]" options={{ title: "Location", ...navyHeader }} />
         </Stack>
       </QueryClientProvider>
     </SafeAreaProvider>
