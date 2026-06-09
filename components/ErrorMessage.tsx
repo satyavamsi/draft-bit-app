@@ -1,0 +1,13 @@
+import { View, Text } from "react-native";
+
+interface Props {
+  message: string;
+}
+
+export function ErrorMessage({ message }: Props) {
+  return (
+    <View className="flex-1 items-center justify-center px-6">
+      <Text className="text-red-500 text-center text-base">{message}</Text>
+    </View>
+  );
+}
