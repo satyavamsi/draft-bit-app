@@ -1,26 +1,17 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { API_BASE_URL } from "../constants/config";
-import {
-  toLocation,
-  type DummyUser,
-  type DummyUsersResponse,
-  type Location,
-} from "../types/location";
-
-const FIELDS = "id,firstName,lastName,image,company,address";
+import type { Location } from "../types/location";
 
 async function fetchLocations(): Promise<Location[]> {
-  const res = await fetch(`${API_BASE_URL}/users?limit=20&select=${FIELDS}`);
+  const res = await fetch(`${API_BASE_URL}/locations`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const data: DummyUsersResponse = await res.json();
-  return data.users.map(toLocation);
+  return res.json();
 }
 
 async function fetchLocation(id: string): Promise<Location> {
-  const res = await fetch(`${API_BASE_URL}/users/${id}?select=${FIELDS}`);
+  const res = await fetch(`${API_BASE_URL}/locations/${id}`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const user: DummyUser = await res.json();
-  return toLocation(user);
+  return res.json();
 }
 
 export const locationQueries = {
